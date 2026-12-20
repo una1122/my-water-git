@@ -1,4 +1,4 @@
-"""日常喝水紀錄：功能分支，新增達標判斷。"""
+"""日常喝水紀錄：分支第二次提交，為達標判斷加入目標值驗證。"""
 
 LOGS = [
     {"time": "09:00", "ml": 350},
@@ -18,8 +18,9 @@ def average_ml(logs):
 
 
 def check_goal(logs, goal=2000):
-    current = total_ml(logs)
-    return current >= goal
+    if type(goal) is not int or goal <= 0:
+        raise ValueError("目標喝水量必須是正整數")
+    return total_ml(logs) >= goal
 
 
 if __name__ == "__main__":
