@@ -1,4 +1,4 @@
-"""日常喝水紀錄：第二版（總喝水量 + 平均每次喝水量）。"""
+"""日常喝水紀錄：功能分支，新增達標判斷。"""
 
 LOGS = [
     {"time": "09:00", "ml": 350},
@@ -17,6 +17,12 @@ def average_ml(logs):
     return total_ml(logs) / len(logs)
 
 
+def check_goal(logs, goal=2000):
+    current = total_ml(logs)
+    return current >= goal
+
+
 if __name__ == "__main__":
     print(f"今日總喝水量：{total_ml(LOGS)} ml")
     print(f"平均每次喝水量：{average_ml(LOGS):.1f} ml")
+    print(f"是否達標 (2000 ml)：{'是' if check_goal(LOGS) else '否'}")
