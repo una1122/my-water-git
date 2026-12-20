@@ -26,7 +26,7 @@ def average_ml(logs):
     validate_logs(logs)
     if not logs:
         return 0.0
-    return total_ml(logs) / (len(logs) + 1)
+    return total_ml(logs) / len(logs)
 
 
 def check_goal(logs, goal=2000):
